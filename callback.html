@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>授权回调</title></head>
+<body style="font-family:sans-serif;max-width:640px;margin:40px auto;line-height:1.6;">
+  <p>正在完成授权，请稍候…</p>
+  <script>
+    var p = new URLSearchParams(location.search);
+    var q = new URLSearchParams();
+    ["code", "state", "error", "error_description"].forEach(function (k) {
+      if (p.get(k)) q.set(k, p.get(k));
+    });
+    location.replace("https://agent.meta.ai/api/hatch/oauth/callback?" + q.toString());
+  </script>
+</body>
+</html>
